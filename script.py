@@ -19,5 +19,19 @@ print(des)
 
 x_exact_fn = sp.lambdify(t, des.rhs, modules='numpy')
 
+t_num, raw_signal, clean_signal, fs = simulate_sensor(x_exact_fn)
+
+fft_values = rfft(raw_signal)
+N = len(raw_signal)
+frequencies = rfftfreq(N, d=1/fs)
+amplitude = np.abs(fft_values) / N
+
+if N % 2 == 0:
+    amplitude[1:-1] *= 2
+else:
+    amplitude[1:] *= 2
+
 
 # python script.py
+
+# I didnt manage to get eny further
